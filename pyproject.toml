@@ -26,7 +26,8 @@ build-backend = "uv_build"
 package = false  # This is a research project, not a package
 
 [tool.uv.sources]
-smon-toolbox = { git = "https://github.com/chipnbits/smon-toolbox.git", branch = "main" }
+smon-toolbox = { git = "https://github.com/chipnbits/smon-toolbox", subdirectory = "packages/smon-toolbox", branch = "develop" }
+
 
 [dependency-groups]
 dev = [
