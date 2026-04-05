@@ -8,11 +8,16 @@ __pycache__/
 dist/
 build/
 
+.claude/
+*/wandb/
+
 # Virtual environments
 .venv/
 venv/
 ENV/
 env/
+
+/wandb/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -46,6 +51,9 @@ figures/*.svg
 *.swp
 *.swo
 *~
+
+# Environment variables
+.env
 
 # OS
 .DS_Store

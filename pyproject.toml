@@ -1,6 +1,6 @@
 [project]
-name = "my-research-project"  # TODO: Change this to your project name
-version = "0.1.0"
+name = "my-research-project"  # Change this to your project name
+version = "0.0.1"
 description = "Research project using smon_toolbox"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -14,19 +14,68 @@ dependencies = [
     "matplotlib>=3.8",
     "jupyter>=1.0",
     "ipykernel>=6.0",
-    # Simon's PhD Computational Toolbox
-    "smon-toolbox",
+    # "smon-toolbox",  # Commented out: git source conflicts with 3-way PyTorch index resolution (uv bug)
 ]
 
 [build-system]
 requires = ["uv_build"]
 build-backend = "uv_build"
 
+# PyTorch extras — pick one: uv sync --extra cpu | uv sync --extra cu128 | uv sync --extra cu130
+[project.optional-dependencies]
+cpu = [
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+]
+cu128 = [
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+]
+cu130 = [
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+]
+
 [tool.uv]
-package = false  # This is a research project, not a package
+# package = true is implicit; src/my_package/ is importable via `import my_package`
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "cu128" },
+        { extra = "cu130" },
+    ],
+]
+
+[tool.uv.build-backend]
+module-name = "my_package"  # TODO: Change this to match your src/ directory name
 
 [tool.uv.sources]
-smon-toolbox = { git = "https://github.com/chipnbits/smon-toolbox", subdirectory = "packages/smon-toolbox", branch = "develop" }
+# smon-toolbox = { git = "https://github.com/chipnbits/smon-toolbox", subdirectory = "packages/smon-toolbox", branch = "main" }
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cu128" },
+    { index = "pytorch-cu130", extra = "cu130" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cu128" },
+    { index = "pytorch-cu130", extra = "cu130" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
 
 
 [dependency-groups]

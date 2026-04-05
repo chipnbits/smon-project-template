@@ -56,11 +56,31 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
 
 2. Set up the environment and install dependencies
+
+   PyTorch requires selecting a compute backend. Pick **one** of the following extras:
+
    ```bash
-   uv sync
+   # CPU-only (lightweight, no GPU support)
+   uv sync --extra cpu
+
+   # CUDA 12.8 (for NVIDIA GPUs with CUDA 12.8)
+   uv sync --extra cu128
+
+   # CUDA 13.0 (for NVIDIA GPUs with CUDA 13.0)
+   uv sync --extra cu130
    ```
 
-3. (Optional) For local development with editable smon-toolbox install:
+   > **Note:** The extras are mutually exclusive — only one can be installed at a time.
+   > To switch backends, delete `.venv` and re-sync with the desired extra.
+
+3. (Optional) Enable smon-toolbox
+
+   The `smon-toolbox` dependency and its git source are commented out in `pyproject.toml` due to a
+   uv conflict resolution bug with 3+ PyTorch index extras. To enable it, uncomment the relevant
+   lines in `dependencies` and `[tool.uv.sources]`, then re-sync.
+
+   For local editable development:
+
    ```bash
    # Clone smon-toolbox separately
    git clone https://github.com/chipnbits/smon-toolbox.git ../smon-toolbox
@@ -116,6 +136,9 @@ uv run pytest -v
 
 ```
 .
+├── src/
+│   └── my_package/         # Importable project code (`import my_package`)
+│       └── __init__.py
 ├── notebooks/              # Jupyter notebooks for exploration
 ├── scripts/                # Utility scripts
 ├── configs/                # Configuration files (YAML/JSON)

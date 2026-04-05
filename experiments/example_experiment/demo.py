@@ -8,6 +8,9 @@ from pathlib import Path
 
 import numpy as np
 
+# Import from your project package (rename 'my_package' to match your src/ directory)
+# import my_package
+
 # TODO: Import from smon-toolbox
 # from smon_toolbox.linear import cholesky_factorization
 

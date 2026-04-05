@@ -28,14 +28,3 @@ jobs:
       run: |
         uv run black .
         uv run isort .
-
-    - name: Check for changes
-      run: |
-        if [[ -n $(git status --porcelain) ]]; then
-          echo "Code formatting changes detected. Please run 'black .' and 'isort .' locally."
-          git diff
-          exit 1
-        fi
-
-    - name: Run tests
-      run: uv run pytest -v

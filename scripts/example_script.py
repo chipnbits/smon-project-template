@@ -7,6 +7,9 @@ This is a template for utility scripts that process data, run benchmarks, etc.
 import argparse
 from pathlib import Path
 
+# Import from your project package (rename 'my_package' to match your src/ directory)
+# import my_package
+
 
 def main(args):
     """Main function."""
